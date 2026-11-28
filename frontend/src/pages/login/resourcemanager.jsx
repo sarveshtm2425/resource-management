@@ -47,7 +47,7 @@ function ResouceManager(){
             <input type="password" required placeholder="Enter your password" name="password"  onChange={handlechange}/>
             <button type="submit" >Login</button>
         </form>
-            <button type="submit" onClick={( )=> navigate(ResourceManagerregister)}>Register</button>
+            <button type="submit" onClick={( )=> navigate("/ResourceManagerregister")}>Register</button>
         </div>
 
     )

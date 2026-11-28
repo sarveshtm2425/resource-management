@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
+import Adminregister from '../adminregister';
 
 function Admin(){
 
@@ -48,7 +49,7 @@ function Admin(){
             <input type="password" required placeholder="Enter your password" name="password"  onChange={handlechange}/>
             <button type="submit" >Login</button>
         </form>
-
+            <button type='submit' onClick={()=> navigate("/Adminregister")}>Register</button>
         </div>
 
     )
