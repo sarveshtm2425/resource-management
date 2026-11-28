@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import ResourceManagerregister from "../resourcemanagerregister";
 
 function ResouceManager(){
     
@@ -38,15 +39,15 @@ function ResouceManager(){
     }
     return(
         <div>
-        <div className='text-blue-500'><h3>Resource Manager Login</h3></div>
+        <div><h3>Resource Manager Login</h3></div>
         <form onSubmit ={ handlesubmit} >
             <input type="text" required placeholder="Enter your Username" name="username"  onChange={handlechange}/>
             <input type="text" required placeholder="Enter your Manager id" name="rm_id"  onChange={handlechange}/>
             <input type="email" required placeholder="Enter your Email" name="email"  onChange={handlechange}/>
             <input type="password" required placeholder="Enter your password" name="password"  onChange={handlechange}/>
-            <button type="submit" >Submit</button>
+            <button type="submit" >Login</button>
         </form>
-
+            <button type="submit" onClick={( )=> navigate(ResourceManagerregister)}>Register</button>
         </div>
 
     )

@@ -41,12 +41,12 @@ function Admin(){
     }
     return(
         <div>
-        <div className='text-blue-500'><h3>Admin Login</h3></div>
+        <div><h3>Admin Login</h3></div>
         <form onSubmit ={ handlesubmit} >
             <input type="text" required placeholder="Enter your Username" name="username"  onChange={handlechange}/>
             <input type="email" required placeholder="Enter your Email" name="email"  onChange={handlechange}/>
             <input type="password" required placeholder="Enter your password" name="password"  onChange={handlechange}/>
-            <button type="submit" >Submit</button>
+            <button type="submit" >Login</button>
         </form>
 
         </div>
