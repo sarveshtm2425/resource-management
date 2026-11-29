@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { resourcemanagerregisterschema } from "../components/Formschema/registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
 
 function ResourceManagerregister(){
     const navigate=useNavigate();
@@ -10,7 +11,7 @@ function ResourceManagerregister(){
     })
     function onSubmit(data){
         console.log(data)
-        alert("register sucess")
+        toast.success("register sucess")
         navigate("/resourcemanager",{state:data})
     }
     

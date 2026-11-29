@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ResourceManagerregister from "../resourcemanagerregister";
+import { toast } from "react-toastify";
 
 function ResouceManager(){
     
@@ -29,12 +30,12 @@ function ResouceManager(){
         console.log("login data",logindata)
         if (registerdata.username===logindata.username && registerdata.rm_id === logindata.rm_id && registerdata.email === logindata.email && registerdata.password===logindata.password ){
             console.log("login success")
-            alert("Login success")
-            navigate("/dashboard",{state:{username:logindata.username}})
+            toast.success("Login success")
+            navigate("/rm_dashboard",{state:{username:logindata.username}})
 
         }else{
             console.log("Invalid Credentials")
-            alert("Invaid Credentials")
+            toast.error("Invaid Credentials")
         }
     }
     return(

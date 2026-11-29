@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
-function Dashboard() {
+function PM_Dashboard() {
     const location = useLocation();
     const[userdata, setUserdata] = useState("");
     function displaydata(){
@@ -11,9 +11,10 @@ function Dashboard() {
 
     return ( 
         <>
+            <h1>Product Manager Dashboard</h1>
             <button onClick={displaydata}>button</button>
         </>
      );
 }
 
-export default Dashboard;
+export default PM_Dashboard;

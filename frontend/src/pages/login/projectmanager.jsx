@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ProjectManagerregister from "../projectmanagerregister";
+import { toast } from "react-toastify";
 
 function ProjectManager(){
     
@@ -29,12 +30,12 @@ function ProjectManager(){
         console.log("login data",logindata)
         if (registerdata.username===logindata.username && registerdata.pm_id === logindata.pm_id && registerdata.email === logindata.email && registerdata.password===logindata.password ){
             console.log("login success")
-            alert("Login success")
-            navigate("/dashboard",{state:{username:logindata.username}})
+            toast.success("Login success")
+            navigate("/pm_dashboard",{state:{username:logindata.username}})
 
         }else{
             console.log("Invalid Credentials")
-            alert("Invaid Credentials")
+            toast.error("Invaid Credentials")
         }
     }
     return(

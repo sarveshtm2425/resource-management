@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import Adminregister from '../adminregister';
+import { toast } from "react-toastify";
 
 function Admin(){
 
@@ -32,12 +33,12 @@ function Admin(){
         console.log("login data",logindata)
         if (registerdata.username===logindata.username && registerdata.email === logindata.email && registerdata.password===logindata.password ){
             console.log("login success")
-            alert("Login success")
-            navigate("/dashboard",{state:{username:logindata.username}})
+            toast.success("Login successful!");
+            navigate("/a_dashboard",{state:{username:logindata.username}})
 
         }else{
             console.log("Invalid Credentials")
-            alert("Invaid Credentials")
+            toast.error("Invaid Credentials")
         }
     }
     return(

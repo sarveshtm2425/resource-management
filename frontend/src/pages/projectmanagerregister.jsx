@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { projectmanagerregisterschema } from "../components/Formschema/registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
 
 function ProjectManagerregister(){
     const navigate=useNavigate();
@@ -10,7 +11,7 @@ function ProjectManagerregister(){
     })
     function onSubmit(data){
         console.log(data)
-        alert("register sucess")
+        toast.success("register sucess")
         navigate("/projectmanager",{state:data})
     }
     

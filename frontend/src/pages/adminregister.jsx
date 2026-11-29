@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useLocation,useNavigate } from "react-router-dom";
 import { adminregisterschema } from "../components/Formschema/registerschema";
+import { toast } from "react-toastify";
 
 function Adminregister(){
     const navigate=useNavigate();
@@ -10,7 +11,7 @@ function Adminregister(){
     })
     function onSubmit1(data){
         console.log(data)
-        alert("register sucess")
+        toast.success("register sucess")
         navigate("/admin",{state:data})
     }
     function Location(data){

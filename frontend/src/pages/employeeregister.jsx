@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { employeeregisterschema } from "../components/Formschema/registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
 
 function Employeeregister(){
     const navigate=useNavigate();
@@ -10,7 +11,7 @@ function Employeeregister(){
     })
     function onSubmit2(data){
         console.log(data)
-        alert("register sucess")
+        toast.success("register sucess")
         navigate("/employee",{state:data})
     }
     function Location(data){
