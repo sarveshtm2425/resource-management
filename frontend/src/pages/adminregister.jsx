@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useLocation,useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { adminregisterschema } from "../components/Formschema/registerschema";
 import { toast } from "react-toastify";
 import API from "../components/api";
@@ -12,7 +12,7 @@ function Adminregister(){
     })
     const onSubmit1= async(data)=>{
         try{
-            console.log(data)
+            
             const response = await API.post("/api/users/register",
                 data
             )

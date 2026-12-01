@@ -1,23 +1,17 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 import Adminregister from '../adminregister';
 import { toast } from "react-toastify";
+import API from '../../components/api';
 
 function Admin(){
 
     const navigate = useNavigate();
-    const location = useLocation();
     const[logindata, setLogindata] = useState({
         username:"",
         email:"",
         password:""
     })
-
-    function Location(data){
-        console.log(data)
-    }
-
-    const registerdata=location.state
 
     function handlechange(e){
         e.preventDefault();
@@ -27,18 +21,16 @@ function Admin(){
         })
     }
 
-    const handlesubmit = (event)=>{
+    const handlesubmit = async (event)=>{
         event.preventDefault();
-        console.log("register data",registerdata)
-        console.log("login data",logindata)
-        if (registerdata.username===logindata.username && registerdata.email === logindata.email && registerdata.password===logindata.password ){
-            console.log("login success")
-            toast.success("Login successful!");
-            navigate("/a_dashboard",{state:{username:logindata.username}})
-
-        }else{
-            console.log("Invalid Credentials")
-            toast.error("Invaid Credentials")
+        try{
+            const response = await API.post("/api/users/login",logindata)
+            if(response.data.success===true){
+                toast.success("login success");
+                navigate("/a_dashboard", {state:response.data.user})
+            }
+        }catch(error){
+            console.log(error.response.data);
         }
     }
     return(
