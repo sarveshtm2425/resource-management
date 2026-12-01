@@ -15,7 +15,7 @@ app.use(express.json())
 
 app.use("/api/users", userRoutes);
 
-app.listen(5000,()=>{
-    console.log("Server is running on port 5000")
+app.listen(5001,()=>{
+    console.log("Server is running on port 5001")
     
 })
