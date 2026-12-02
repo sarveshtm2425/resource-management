@@ -1,5 +1,8 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 
 const registerUser = async(req, res)=>{
     try{
@@ -44,21 +47,30 @@ const loginUser = async(req,res)=>{
         const {email, password}=req.body;
         const user = await User.findOne({email})
         const validpassword = await bcrypt.compare(password,user.password)
-        if(!user){
-            return res.atatus(400).json({
-                success:false,
-                message: "No user id found"
-            })
-        }
+        //if(!user){
+        //    return res.atatus(400).json({
+        //        success:false,
+        //        message: "No user id found"
+        //    })
+        //}
         if(!validpassword){
             return res.status(400).json({
                 success:false,
                 message:"Password is wrong"
             })
         }
+        const token = jwt.sign({
+            id : user._id,
+            role:"user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn:"1d"
+        }
+    )
         res.status(200).json({
             success:true,
             message:"Login successful",
+            token: token,
             user:{
                 id:user._id,
                 name: user.username,
