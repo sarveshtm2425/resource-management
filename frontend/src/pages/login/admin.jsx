@@ -3,6 +3,7 @@ import {  useNavigate } from 'react-router-dom';
 import Adminregister from '../adminregister';
 import { toast } from "react-toastify";
 import API from '../../components/api';
+import {jwtDecode} from "jwt-decode"
 
 function Admin(){
 
@@ -24,11 +25,20 @@ function Admin(){
     const handlesubmit = async (event)=>{
         event.preventDefault();
         try{
-            const response = await API.post("/api/users/login",logindata)
+            const response = await API.post("/api/auth/login",logindata)
             if(response.data.success===true){
-                 localStorage.setItem("token", response.data.token);
+
+                const decode = jwtDecode(response.data.token)
+
+                localStorage.setItem("token", response.data.token);
+
+                if(decode.role === "admin"){
                 toast.success("login success");
                 navigate("/a_dashboard", {state:response.data.user})
+                }else{
+                    toast.success("login success");
+                    navigate("/e_dashboard", {state: response.data.user})
+                }
             }
         }catch(error){
             console.log(error.response.data);
