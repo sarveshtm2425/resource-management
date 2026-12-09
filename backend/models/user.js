@@ -23,6 +23,10 @@ const userSchema = new mongoose.Schema({
     role:{
         type: String,
         default: "employee"
+    },
+    profilePhotoKey:{
+        type : String,
+        default: null
     }
     
 })
