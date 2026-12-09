@@ -14,7 +14,7 @@ const ratelimit = require("./middleware/ratelimitingmiddleware")
 const app= express()
 
 const allowedorigins = [
-    "http://localhost:5173",
+    "http://localhost:5173", "https://resource-management-gules.vercel.app"
 ]
 
 const corsOptions = {
